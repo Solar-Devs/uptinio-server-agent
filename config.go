@@ -61,6 +61,5 @@ func EnsureConfigPermissions(path string) {
 	}
 	if info.Mode().Perm()&0077 != 0 {
 		_ = os.Chmod(path, 0600)
-
 	}
 }
