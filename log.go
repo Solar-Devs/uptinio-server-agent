@@ -28,10 +28,11 @@ func NewSizeLimitedLogWriter(filePath string, maxSizeMB, keepSizeMB int) (*SizeL
 	}
 
 	// Open or create the initial log file
-	file, err := os.OpenFile(filePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	file, err := os.OpenFile(filePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0600)
 	if err != nil {
 		return nil, err
 	}
+	_ = os.Chmod(filePath, 0600)
 
 	return &SizeLimitedLogWriter{
 		filePath:   filePath,
@@ -63,7 +64,7 @@ func (w *SizeLimitedLogWriter) Write(p []byte) (n int, err error) {
 		}
 
 		// Reopen the truncated log file
-		w.currentLog, err = os.OpenFile(w.filePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+		w.currentLog, err = os.OpenFile(w.filePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0600)
 		if err != nil {
 			return 0, err
 		}
@@ -100,7 +101,7 @@ func (w *SizeLimitedLogWriter) truncateAndKeepRecentLogs() error {
 	}
 
 	// Reopen the file in write mode and write back the retained logs
-	file, err = os.OpenFile(w.filePath, os.O_WRONLY, 0644)
+	file, err = os.OpenFile(w.filePath, os.O_WRONLY, 0600)
 	if err != nil {
 		return err
 	}
