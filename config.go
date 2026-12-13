@@ -39,8 +39,10 @@ func LoadConfig() Config {
 
 // printConfig prints the configuration in a readable YAML format
 func printConfig(config Config) error {
+	redacted := config
+	redacted.AuthToken = "[redacted]"
 	// Marshal the configuration into YAML format
-	yamlData, err := yaml.Marshal(&config)
+	yamlData, err := yaml.Marshal(&redacted)
 	if err != nil {
 		return fmt.Errorf("error marshalling configuration: %w", err)
 	}
@@ -48,4 +50,17 @@ func printConfig(config Config) error {
 	// Print the YAML to the standard output
 	fmt.Println(string(yamlData))
 	return nil
+}
+
+// EnsureConfigPermissions tightens the config file to owner-only (0600)
+// when it has any group/other permission bits, healing older installs.
+func EnsureConfigPermissions(path string) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return
+	}
+	if info.Mode().Perm()&0077 != 0 {
+		_ = os.Chmod(path, 0600)
+
+	}
 }
