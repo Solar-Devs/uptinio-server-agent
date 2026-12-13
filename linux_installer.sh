@@ -558,6 +558,7 @@ if [ "$IS_UPDATE" = true ]; then
 else
   echo "Creating configuration file: $CONFIG_PATH..."
 fi
+install -m 600 /dev/null "$CONFIG_PATH"
 cat <<EOF >"$CONFIG_PATH"
 metrics_path: "$METRICS_PATH"
 log_path: "$LOG_PATH"
@@ -568,6 +569,7 @@ auth_token: "$AUTH_TOKEN"
 collect_interval_in_seconds: $COLLECT_INTERVAL
 send_interval_in_seconds: $SEND_INTERVAL
 EOF
+chmod 600 "$CONFIG_PATH"
 
 install_service
 install_dmidecode
