@@ -55,8 +55,6 @@ func sendMetricsAttempt(payload Payload, retried bool) error {
 	}
 
 	log.Printf("DEBUG: Schema=%q, Host=%q", config.Schema, config.Host)
-	log.Printf("DEBUG: AuthToken length=%d (first 5 characters: %s...)",
-		len(authToken), authToken[:min(5, len(authToken))])
 	log.Printf("DEBUG: POST URL: %q", fullURL)
 	log.Printf("DEBUG: Payload size: %d bytes, metrics count: %d", len(data), len(payload.Metrics))
 

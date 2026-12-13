@@ -27,6 +27,7 @@ func main() {
 	}
 
 	config = LoadConfig()
+	EnsureConfigPermissions(ConfigPath)
 
 	fmt.Printf("Starting agent (version: %s) with the following configuration:\n", Version)
 	printConfig(config)
